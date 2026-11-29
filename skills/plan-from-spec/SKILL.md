@@ -68,8 +68,19 @@ Scan the spec against the universal checklist, plus the lens(es) matching the do
 - Keep looping: after answers, re-scan for new unknowns the answers introduce. Continue until the open-questions list is empty.
 - Only stop asking when you can honestly state that no relevant checklist/lens item is unresolved.
 
+### 3b. Propose implementation options (max 3)
+Once the open questions are resolved, present **1 to 3 distinct implementation approaches**. Never more than 3. If only one approach makes sense, present that one and say why there are no real alternatives. Don't make up weak options to fill the count.
+
+For each option, give:
+- **Approach**: one or two lines on how it works.
+- **Key decisions**: the concrete choices this option locks in (pattern, library, data shape, where the logic lives, sync vs async, etc.).
+- **Tradeoffs**: pros and cons compared with the other options.
+- **Technical implications**: files/modules/resources touched, new dependencies, migrations or data changes, performance and scale, security, testing effort, operational and rollback impact, and rough relative effort (S/M/L).
+
+Show the comparison in chat first, as one block per option or a side-by-side table. Then ask the user to pick one with **AskUserQuestion**: one option per approach, the recommended one first and marked "(Recommended)", and a `preview` holding that option's decisions, tradeoffs and implications so the user can compare them directly. If the chosen approach raises new unknowns, go back to step 3 before continuing.
+
 ### 4. Confirm understanding
-Before writing the file, give a short (5–10 line) read-back of the resolved spec and the key decisions, and ask the user to confirm or correct. Write only after confirmation.
+Before writing the file, give a short (5–10 line) read-back of the resolved spec, the **chosen implementation option**, and the key decisions, and ask the user to confirm or correct. Write only after confirmation.
 
 ### 5. Write the plan
 Save to `plans/<YYYY-MM-DD>-<kebab-slug>.md` (slug from the feature name). If a plan with that slug exists, append `-v2`, `-v3`, … rather than overwriting.
@@ -99,6 +110,12 @@ One paragraph: what we're building/changing and why.
 Every question asked and the answer chosen. The "nothing left to chance" record.
 | # | Question | Decision |
 |---|----------|----------|
+
+## 3a. Implementation options considered
+| Option | Approach | Key decisions | Tradeoffs | Technical implications | Effort |
+|--------|----------|---------------|-----------|------------------------|--------|
+
+**Chosen:** <option> — <why it was picked over the others>.
 
 ## 4. Design
 Domain-appropriate design detail:
@@ -165,9 +182,10 @@ you didn't ask enough.
 - **Tasks must be ordered and small** — each a sensible unit of work, dependencies first.
 - **Every task must carry concrete code, not just description.** New files show their full contents (or the complete unit); edited files show exact diffs / before-after at a named anchor. If a task genuinely can't be specified to code level yet (e.g. blocked on an external answer), say so explicitly in Risks & open items instead of hand-waving it in the task.
 - **Surface real choices.** When a decision has more than two sensible paths, present them all (up to 4) in the AskUserQuestion options rather than narrowing prematurely; use `preview` for artifact comparisons and `multiSelect` for non-exclusive picks.
+- **At most 3 implementation options.** Always offer them, each with decisions, tradeoffs and technical implications. Record them, and the chosen one, in section 3a. The plan's Design and Tasks must follow the chosen option.
 - **The "Resolved decisions" table is mandatory** — it's the proof nothing was left to chance.
 - **Tests are mandatory.** Every plan must include both unit tests and integration tests (or justify in Risks & open items why a level doesn't apply), and the implementation tasks must contain explicit task(s) for writing them.
 - If the user explicitly says "just assume sensible defaults", you may, but still record each assumption in the Resolved decisions table marked `(assumed)`.
 
 ## Output (chat)
-After writing the file, reply with: the saved path, the domain(s), a 3–5 line summary of the plan, and the count of questions resolved. Offer to start implementing Task 1.
+After writing the file, reply with: the saved path, the domain(s), the chosen implementation option, a 3–5 line summary of the plan, and the count of questions resolved. Offer to start implementing Task 1.
